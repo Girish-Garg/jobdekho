@@ -17,6 +17,7 @@ const STEPS = {
   starting: () => 'Starting the scan...',
   searching: () => 'Searching your Gmail for job mail...',
   reading: (p) => (p.total ? `Reading ${p.read ?? 0} of ${p.total} mails...` : 'Reading the mails it found...'),
+  asking: (p) => `Asking your AI about ${p.total} ${p.total === 1 ? 'mail' : 'mails'} it could not place...`,
   filing: () => 'Filing them in your Tracker...',
 };
 
@@ -30,11 +31,14 @@ export function scanLine(status, now = Date.now()) {
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-// What the last scan did, said once it is over.
+// What the last scan did, said once it is over: what it filed, what the
+// person's AI read for it, and what still waits for the AI, with why.
 export function resultLine(last) {
   if (!last?.ok) return '';
   const done = last.added || last.updated
     ? `Added ${count(last.added, 'application', 'applications')} and updated ${last.updated}.`
     : 'Nothing new in your mail.';
-  return last.unsure ? `${done} ${count(last.unsure, 'mail it was not sure of was', 'mails it was not sure of were')} left out.` : done;
+  const asked = last.asked ? ` Your AI read ${count(last.asked, 'mail', 'mails')} for it.` : '';
+  const waiting = last.waiting ? ` ${count(last.waiting, 'mail waits', 'mails wait')} for your AI${last.aiError ? `: ${last.aiError}` : '.'}` : '';
+  return `${done}${asked}${waiting}`;
 }

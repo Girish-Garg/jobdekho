@@ -6,9 +6,12 @@ import { line } from './tracker-entry.js'
 // every correction as an example for the local model to learn from (a mail
 // marked not a job, or moved to another stage). Kept on this computer only.
 //
-//   { domains: [domain], companies: [key], labels: [{ mailId, label, text, sender, at }] }
+//   { domains: [domain], companies: [key],
+//     labels: [{ mailId, label, text, snippet, sender, via, bulk, by, at }] }
 //
-// `label` is 'not-job' or the stage the person moved it to.
+// `label` is 'not-job', a stage the person moved it to, or the kind their
+// AI read it as (`by` 'ai'); `text` its subject and `snippet` its first
+// lines, the words the model learns from.
 const MAX_LABELS = 5000
 
 function read(store, userId) {
@@ -25,7 +28,10 @@ export function getMailLessons(store, userId) {
   return { ...lessons, domains: new Set(lessons.domains), companies: new Set(lessons.companies) }
 }
 
-const labelOf = (raw, now) => ({ mailId: line(raw.mailId, 300), label: line(raw.label, 20), text: line(raw.text, 300), sender: line(raw.sender, 120), at: toIso(now) })
+const labelOf = (raw, now) => ({
+  mailId: line(raw.mailId, 300), label: line(raw.label, 20), text: line(raw.text, 300), snippet: line(raw.snippet, 300),
+  sender: line(raw.sender, 120), via: line(raw.via, 20), bulk: raw.bulk === true, by: line(raw.by, 10) || 'you', at: toIso(now),
+})
 
 //   lesson: { domains?, companies?, labels? }
 export function learn(store, userId, lesson, now = new Date()) {

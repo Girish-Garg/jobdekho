@@ -32,7 +32,7 @@ const titled = (slug) => slug.split(/[-_]+/).filter(Boolean).map((part) => part[
 // nothing a promotion says.
 const SLOGAN = /\b(your|you|our|profile|skills?|learn|build|prep|course|interview|jobs?|career|opportunit\w*|free|today|now)\b/i
 
-function clean(name) {
+export function cleanCompany(name) {
   const text = String(name ?? '').replace(/["'`]+$/g, '').replace(/\s+/g, ' ').trim()
   if (text.length < 2 || text.length > 60 || /@|https?:/.test(text) || GENERIC.test(text) || PLATFORMS.has(text.toLowerCase())) return ''
   if (!/^[\p{Lu}\d]/u.test(text) || text.split(' ').length > 5 || SLOGAN.test(text)) return ''
@@ -47,7 +47,7 @@ function fromSender(mail, sender) {
   if (sender.kind !== 'ats' && sender.kind !== 'test') return ''
   let name = String(mail.from.name ?? '').replace(SENDER_HEAD, '')
   for (let i = 0; i < 3; i += 1) name = name.replace(SENDER_TAIL, '')
-  return clean(name)
+  return cleanCompany(name)
 }
 
 function fromDomain(sender) {
@@ -61,7 +61,7 @@ export function companyOf(mail, sender) {
   for (const pattern of FROM_SUBJECT) {
     // "Your application to Software Engineer at Globex" names the role
     // first; the "at" pattern after it finds the company.
-    const found = clean(pattern.exec(mail.subject)?.[1])
+    const found = cleanCompany(pattern.exec(mail.subject)?.[1])
     if (found && !ROLE_WORD.test(found)) return found
   }
   for (const pattern of SLUG) {

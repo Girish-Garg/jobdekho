@@ -142,3 +142,23 @@ One threshold for every pair at once. Pooled, the many sure internships hide how
 | 0.995 | 1.0% | 100.00% | 0 | 4 (0.3%) | mid to senior 1, senior to staff 3 | 4 |
 
 - Audit: not yet audited.
+
+## Mail model
+
+Version 1, trained 2026-10-17 by `npm run train:mail` (scripts/model/train-mail.js) on 1,296
+written mails (scripts/model/mail-examples*.js): 12 families of job mail (received, reply, test,
+interview, offer, rejection, from hiring systems, boards, test sites, companies and the person) and
+8 families of mail that is not an application, written after the first real scan's false positives
+(course and prep promotions, board alerts, digests, company newsletters, bank and college
+"applications", contests, account mail). No real mailbox was read to train it.
+
+Measured out of fold by family (no subject or opening line of a held-out family trained on):
+63% right overall. Each kind acts alone only above the score at which at least 98 in 100 held-out
+mails it took were right: not-job 0.85, interview 0.77, offer 0.60; applied, replied, assessment and
+rejected never reached it (0.99, effectively off). Temperature 1.08 (never below 1).
+
+How it is used (apps/server/src/mail-scan/decide.js): the rules decide first; the model vetoes a
+rules-sure mail only when it is sure it is not a job, and settles a mail the rules could not only
+when sure of its kind; everything else goes to the person's AI. The person's own layer
+(mail-scan/model.js) is trained on their computer at every scan from their corrections and their
+AI's answers (mail-labels.json), and adds the sender's domain; it is what makes the model theirs.

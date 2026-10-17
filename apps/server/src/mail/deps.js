@@ -1,5 +1,6 @@
 import { openStore } from '@jobdekho/store/open.js'
 import { createSecrets } from './secret.js'
+import { mailSelector } from '../mail-scan/ai-select.js'
 
 // One handle for the mail files (the connected address and the mails sent,
 // see the store's mail-log.js), mirroring adzuna/store.js: a feature's own
@@ -28,6 +29,8 @@ export function mailDeps(app) {
       secrets: pick('mailSecrets', () => createSecrets({ dir: store.dir })),
       make: pick('mailTransport', () => null),
       open: pick('mailOpen', () => null),
+      // The AI that reads what the scan could not place (see mail-scan/ai-select.js).
+      ai: app.hasDecorator('ai') ? { select: mailSelector(app), cli: app.hasDecorator('cli') ? app.cli : {} } : null,
     }
     return deps
   }

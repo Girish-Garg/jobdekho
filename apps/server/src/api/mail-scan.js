@@ -6,11 +6,16 @@ import { mailWatchFor } from '../mail-scan/watch.js'
 // last one went; POST .../undo puts the Tracker back as it was before the
 // last scan that changed it. `full` reads the whole mailbox again.
 //
-// The watch is the one start.js starts the local person's checks on (see
-// watch.js), so a scan started here and one the clock starts never overlap.
+// The local person's own checks start here once the server is listening
+// (never in a test, which only injects requests), on the same watch the
+// routes use, so a scan started here and one the clock starts never
+// overlap (see watch.js).
 export async function mailScanRoutes(app) {
   const auth = { preHandler: app.requireAuth }
   const watchFor = (userId) => mailWatchFor({ deps: app.mail, dashboard: app.dashboard, userId, log: app.log })
+  app.addHook('onListen', async () => {
+    if (app.devUser?.sub) watchFor(app.devUser.sub).start()
+  })
 
   app.get('/api/mail/scan', auth, async (request) => watchFor(request.user.sub).status())
 

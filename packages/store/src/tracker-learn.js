@@ -29,7 +29,7 @@ export function notAJob(store, userId, id, now = new Date()) {
   learn(store, userId, {
     domains: [...domains],
     companies: [...companies],
-    labels: gone.flatMap(mailLines).map((event) => ({ mailId: event.mailId, label: 'not-job', text: event.text, sender: event.sender })),
+    labels: gone.flatMap(mailLines).map((event) => ({ mailId: event.mailId, label: 'not-job', text: event.text, sender: event.sender, via: event.via })),
   }, now)
   return { removed: gone.length, domains: [...domains], companies: [...companies] }
 }
@@ -39,5 +39,5 @@ export function notAJob(store, userId, id, now = new Date()) {
 export function noteStageCorrection(store, userId, before, stage, now = new Date()) {
   const newest = mailLines(before).at(-1)
   if (!newest || stage === before.stage) return
-  learn(store, userId, { labels: [{ mailId: newest.mailId, label: stage, text: newest.text, sender: newest.sender }] }, now)
+  learn(store, userId, { labels: [{ mailId: newest.mailId, label: stage, text: newest.text, sender: newest.sender, via: newest.via }] }, now)
 }

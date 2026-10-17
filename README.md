@@ -365,14 +365,21 @@ whole mailbox; after it, JobDekho checks every 15 minutes while it runs and,
 when it starts, catches up on the days it was closed. Mails about one
 application become one entry, its history saying where each line came from
 with a link to open the mail in Gmail, and its stage following the newest
-mail (a rejection closes it). Course sites, prep newsletters, community
-digests and anything mailed to a list are not filed unless a hiring system
-sent them, and what the scan is not sure about is left out rather than filed
-wrong. **Undo last scan** puts the Tracker back as it was. When something
-slips through, **Not a job** on its card removes it and every card from the
-same sender, and later scans skip that sender; moving a card the scan made
-to another stage is kept as a correction too. Both stay on this computer, in
-`mail-labels.json`.
+mail (a rejection closes it). Three readers decide what each mail is, in
+turn: fixed rules for what hiring systems and boards send; a small model on
+this computer, which vetoes what it is sure is not a job and settles what
+the rules could not; and, for what neither is sure of, your own AI (Ollama
+first when it is installed, so that mail never leaves the computer), a few
+dozen mails a scan, the rest waiting for the next. Course sites, prep
+newsletters, community digests and anything mailed to a list are not filed
+unless a hiring system sent them. **Undo last scan** puts the Tracker back as
+it was. When something slips through, **Not a job** on its card removes it
+and every card from the same sender, and later scans skip that sender;
+moving a card the scan made to another stage is kept as a correction too.
+Your corrections and your AI's answers train your own layer of the model, on
+this computer, at the start of every scan, so it asks your AI less over
+time. The model JobDekho ships was trained only on example mails written for
+it, never on anyone's mailbox.
 
 The chat can write and send mail from your own Gmail. Ask it on any page,
 with the address and what you are after ("Email priya@acme.example, she
@@ -502,7 +509,10 @@ What leaves this computer, and only when you ask for it:
   job mail Gmail's search finds is read on this computer, its first part
   only. What is kept of each mail is its id, date, where it came from, its
   subject and what it said in a word (received, test, interview); never the
-  rest of its text.
+  rest of its text. A mail the scan cannot place itself goes to your AI as
+  its sender, date, subject and first 500 characters, and waits on this
+  computer, with those, until your AI has read it. With Ollama installed it
+  is read there, on this computer.
 - **Mail you send, through your Gmail.** Only a mail you saw in the chat,
   when its countdown ends or you press Send, with the resume you picked.
   Connecting signs in to Gmail once without sending anything. The app
@@ -584,8 +594,8 @@ names, and `JOBDEKHO_DATA_DIR` (`./data` by default) when running from source. T
 | `mail-account.json` | The Gmail address you connected, and where its app password is kept. Never the password. | Yes; you then connect Gmail again. |
 | `mail-sent.json` | When each mail went and to whom, for the daily limit and the "mailed before" note. | Yes. |
 | `mail-secret.bin` | On Windows, the app password as DPAPI protected it: only your Windows account on this computer can read it back. | Yes; you then connect Gmail again. |
-| `mail-scan.json` | When the mail scan last looked, and the ids of the mails it read (ids only). | Yes; the next scan reads the whole mailbox again, and adds nothing twice. |
-| `mail-labels.json` | What you taught the mail scan: senders and companies it never files again, and your corrections (a mail's id, subject line and what it really was). | Yes; the scan forgets what you taught it. |
+| `mail-scan.json` | When the mail scan last looked, the ids of the mails it read, and the mails waiting for your AI (their subjects and first lines). | Yes; the next scan reads the whole mailbox again, and adds nothing twice. |
+| `mail-labels.json` | What you and your AI taught the mail scan: senders and companies it never files again, and each correction or AI answer (a mail's id, subject, first lines and what it really was). Your own layer of the model is trained from it. | Yes; the scan forgets what it learned. |
 | `resume-selection.json` | Which template and entries the older resume builder renders. | No. |
 | `resumes/` | Compiled PDFs, cached by their source. | Yes, they are rebuilt when needed. |
 

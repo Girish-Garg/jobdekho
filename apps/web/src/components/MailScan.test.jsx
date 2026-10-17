@@ -11,7 +11,7 @@ vi.mock('../api.js', () => ({ getMailScan: vi.fn(), startMailScan: vi.fn(), undo
 const NOW = Date.parse('2026-10-15T12:00:00Z');
 const NEVER = { connected: true, firstAt: null, lastAt: null, running: false, progress: null, last: null, unsure: 0, canUndo: false };
 const RUNNING = { ...NEVER, running: true, progress: { step: 'reading', total: 412, read: 120 } };
-const DONE = { ...NEVER, firstAt: '2026-10-15T11:56:00Z', lastAt: new Date(Date.now() - 4 * 60000).toISOString(), last: { ok: true, added: 38, updated: 6, found: 44, unsure: 12 }, canUndo: true };
+const DONE = { ...NEVER, firstAt: '2026-10-15T11:56:00Z', lastAt: new Date(Date.now() - 4 * 60000).toISOString(), last: { ok: true, added: 38, updated: 6, found: 44, asked: 12, waiting: 0 }, canUndo: true };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -31,8 +31,9 @@ describe('the mail scan in words', () => {
     expect(scanLine({ ...DONE, lastAt: '2026-10-15T11:56:00Z' }, NOW)).toBe('Gmail checked 4 minutes ago');
     expect(ago('2026-10-15T11:59:40Z', NOW)).toBe('just now');
     expect(ago('2026-10-15T09:00:00Z', NOW)).toBe('3 hours ago');
-    expect(resultLine(DONE.last)).toBe('Added 38 applications and updated 6. 12 mails it was not sure of were left out.');
-    expect(resultLine({ ok: true, added: 0, updated: 0, unsure: 0 })).toBe('Nothing new in your mail.');
+    expect(resultLine(DONE.last)).toBe('Added 38 applications and updated 6. Your AI read 12 mails for it.');
+    expect(resultLine({ ok: true, added: 0, updated: 0, asked: 0, waiting: 30, aiError: 'No AI is set up' })).toBe('Nothing new in your mail. 30 mails wait for your AI: No AI is set up');
+    expect(scanLine({ ...NEVER, running: true, progress: { step: 'asking', total: 12 } })).toBe('Asking your AI about 12 mails it could not place...');
   });
 });
 

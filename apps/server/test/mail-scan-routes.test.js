@@ -54,7 +54,7 @@ describe('scanning the mail into the Tracker', () => {
     expect(initech.events.map((e) => e.from)).toEqual(['Lever mail', 'HackerRank mail', 'Lever mail'])
     expect(initech.events.every((e) => e.mailId)).toBe(true)
     expect((await app.tracker()).find((e) => e.company === 'Acmelabs').contact).toEqual({ name: 'Priya', email: 'priya@acmelabs.example' })
-    expect(await app.status()).toMatchObject({ running: false, canUndo: true, last: { ok: true, added: 5, updated: 0, found: 5, unsure: 0 } })
+    expect(await app.status()).toMatchObject({ running: false, canUndo: true, last: { ok: true, added: 5, updated: 0, found: 5, asked: 0, waiting: 0 } })
   })
 
   it('catches up from two days before the last scan, and adds nothing twice', async () => {

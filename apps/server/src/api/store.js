@@ -11,6 +11,7 @@ import { postingNames } from '@jobdekho/store/posting-lookup.js'
 import { listTracker, addTrackerEntry, updateTrackerEntry, removeTrackerEntry, trackApplied, trackMail } from '@jobdekho/store/tracker.js'
 import { applyMailScan, undoMailScan } from '@jobdekho/store/tracker-scan.js'
 import { notAJob, noteStageCorrection } from '@jobdekho/store/tracker-learn.js'
+import { learn } from '@jobdekho/store/mail-labels.js'
 import { lastScanOf } from '@jobdekho/store/tracker-file.js'
 import { createDescriber } from '@jobdekho/scraper/describe-turn.js'
 import { join } from 'node:path'
@@ -50,6 +51,8 @@ export function createDashboardStore(db, { describe = null } = {}) {
       return result
     },
     notAJob: (userId, id) => notAJob(db, userId, id),
+    // What the person's AI said about a mail, kept as a lesson (see the store's mail-labels.js).
+    learnMail: (userId, lesson) => learn(db, userId, lesson),
     removeTrackerEntry: (userId, id) => removeTrackerEntry(db, userId, id),
     trackMail: (userId, mail) => trackMail(db, userId, mail),
     // A mail scan's applications, and its one Undo (see the store's tracker-scan.js).

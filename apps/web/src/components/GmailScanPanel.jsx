@@ -4,7 +4,7 @@ import Card from './ui/Card.jsx';
 import Button from './ui/Button.jsx';
 
 const FIRST = 'JobDekho can read your Gmail for mail about your applications, from any site: confirmations, tests, interviews, offers and rejections, and file each one in your Tracker. It only reads; nothing is marked read, moved or deleted. The first scan looks through your whole mailbox and can take a few minutes.';
-const AFTER = 'It checks for new mail every 15 minutes while JobDekho runs, and when it starts it catches up on the days it was closed. Mail it is not sure about is left out rather than filed wrong.';
+const AFTER = 'It checks for new mail every 15 minutes while JobDekho runs, and when it starts it catches up on the days it was closed. Its rules and a small model on this computer read each mail; what neither is sure of goes to your AI (Ollama first, if you have it), a few dozen a scan, and each answer teaches the model, so it asks less over time.';
 
 // The scan of the person's mail, under the Gmail card's connection (see the
 // server's api/mail-scan.js): the first scan by hand, then a scan now, the

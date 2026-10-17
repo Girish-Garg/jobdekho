@@ -49,7 +49,8 @@ function kindOf(subject, body) {
   return cueOf(subject, SUBJECT) ?? cueOf(body, BODY)
 }
 
-// { kind, sure, sender, byYou? } or null for a mail with no kind at all.
+// { kind, sure, sender, byYou? } or null for a mail that is no job mail at
+// all; kind is null for job mail no cue names.
 // `inThread` says the person wrote in this mail's thread, so a person
 // answering in it is a reply even with no cue word.
 export function readKind(mail, { inThread = false } = {}) {
@@ -66,7 +67,10 @@ export function readKind(mail, { inThread = false } = {}) {
   const kind = sender.kind === 'test' && !OFFER.test(body) && !REJECTED.test(body) ? 'assessment' : kindOf(subject, body)
   if (!kind) {
     const human = !isNoReply(mail.from.address) && sender.kind !== 'board' && !mail.bulk
-    return inThread && human ? { kind: 'replied', sure: true, sender } : null
+    if (inThread && human) return { kind: 'replied', sure: true, sender }
+    // Job mail no cue names ("Next steps for your candidacy"), written to
+    // the person rather than a list: for the model or the AI to read.
+    return !mail.bulk && sender.kind !== 'board' ? { kind: null, sure: false, sender } : null
   }
   // Boards, and anyone mailing a list, send their own news; from them only an
   // application they confirm is taken as sure.

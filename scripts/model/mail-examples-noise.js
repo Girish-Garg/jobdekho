@@ -1,0 +1,23 @@
+// Written mail that is not an application, for the mail model (see
+// mail-examples.js). Most of it is what a real mailbox's first scan filed
+// wrongly (2026-10-15): course sites, prep newsletters, a board's news and
+// community digests, all full of "interview" and "offer", plus the boards'
+// alerts and the other "applications" a mailbox holds.
+export const NOISE_FAMILIES = [
+  { kind: 'not-job', sender: 'marketing', bulk: 0.9, subjects: ['Crack interviews, land offers', 'Interviews standing between you and your dream role?', '3 days left: turn your interview prep into an offer', 'This is why you are not getting interview calls', 'Prepare for interviews with our 5 day interview prep', 'Ace your next {role} interview', 'Top 50 {role} interview questions', 'Your offer is waiting: 40% off all courses'],
+    bodies: ['Join our mock interview sessions and land your dream job. Register now, seats are limited.', 'Learn the skills recruiters want. Enroll today and get a certificate.', 'Our learners got offers from top companies. Start your free trial.', 'Practice coding questions every day and crack your interview.'] },
+  { kind: 'not-job', sender: 'marketing', bulk: 0.9, subjects: ['{role} Interviews', 'Build your interview-ready profile', 'Learn data and GenAI skills', 'New course: system design for interviews', 'Weekly digest: what is the best way to prepare for an interview?', 'Your daily digest', 'Answer: how do I get an internship as a fresher?'],
+    bodies: ['Prepare for your interview with our new course. Hands-on lessons and projects.', 'Top answers this week: practice every day, build projects, network on LinkedIn.', 'Recruiters look for these skills in a developer profile. Upgrade now.'] },
+  { kind: 'not-job', sender: 'board', bulk: 0.9, subjects: ['Jobs for you: 25 new {role} jobs', '{company} is hiring: {role}', 'Recommended jobs based on your profile', 'New internships matching your preferences', 'Your job alert for {role}', '{company} and 9 others are hiring', 'Recruiters viewed your profile', 'Interview tips for freshers', 'Your weekly career newsletter'],
+    bodies: ['Apply now to these jobs. {role} at {company}, 0 to 2 years. Easy apply.', 'Based on your profile, these openings may interest you.', 'Your profile appeared in 12 searches this week. Upgrade to see who.', 'Ten interview questions every developer gets asked.'] },
+  { kind: 'not-job', sender: 'company', bulk: 0.9, subjects: ['Interview with our CTO on how we hire engineers', '{company} newsletter: October edition', 'Life at {company}: meet our interns', 'We are hiring! Join {company}', '{company} product update', 'Join us at our hiring hackathon'],
+    bodies: ['This month our CTO talks about engineering culture and how we hire.', 'Read about our new features and what our teams have been building.', 'We are growing fast. Check out our open roles on our careers page.'] },
+  { kind: 'not-job', sender: 'company', bulk: 0.7, subjects: ['Your credit card application is approved', 'Loan application status', 'Your application for the photo walk', 'College admission application received', 'Visa application appointment', 'Scholarship application update', 'Your passport application'],
+    bodies: ['Your card will be delivered in 7 working days.', 'Your application has been received. See you on Sunday at 7 am.', 'Your application number is 4821. Keep it for future reference.'] },
+  { kind: 'not-job', sender: 'marketing', bulk: 0.9, subjects: ['You have been shortlisted for the quiz finale', 'Hackathon registration closes tonight', 'Certificate of participation', 'Webinar: breaking into product management', 'Coding contest this Sunday', 'Your hackathon team is confirmed'],
+    bodies: ['Congratulations on clearing round 1 of the quiz. The finale is on {date}.', 'Register your team before midnight. Prizes worth 5 lakh.', 'Thank you for attending. Download your certificate below.'] },
+  { kind: 'not-job', sender: 'company', bulk: 0.6, subjects: ['Your OTP is 482913', 'Verify your email address', 'Reset your password', 'Your order has shipped', 'Payment received, thank you', 'Your subscription renews soon', 'New sign in to your account'],
+    bodies: ['Use this code to verify your account. It expires in 10 minutes.', 'Your order will arrive on {day}.', 'If this was not you, secure your account now.'] },
+  { kind: 'not-job', sender: 'personal', bulk: 0, subjects: ['Weekend plans?', 'Notes from class', 'Photos from the trip', 'Re: project report', 'Happy birthday!'],
+    bodies: ['Are we meeting on {day}? Let me know.', 'Sharing the notes from today, see attached.', 'Can you send the slides before the review?'] },
+]

@@ -18,7 +18,8 @@
     "pack:npm": "node scripts/npm-package/stage.js",
     "train:model": "node --max-old-space-size=8192 scripts/model/train.js",
     "review:model": "node scripts/model/review/server.js",
-    "resume:check": "node apps/server/src/resume/check-templates.js"
+    "resume:check": "node apps/server/src/resume/check-templates.js",
+    "train:mail": "node scripts/model/train-mail.js"
   },
   "devDependencies": {
     "vitest": "^2.1.0"

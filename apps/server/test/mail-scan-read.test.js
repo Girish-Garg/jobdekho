@@ -47,7 +47,8 @@ describe('what a job mail says', () => {
 
   it('reads a person answering in the thread the person wrote in as a reply, filed by the domain', async () => {
     const mail = await read(byId('pr1@acme'))
-    expect(readKind(mail)).toBeNull()
+    // Outside its thread it names no kind: for the model or the AI to read.
+    expect(readKind(mail)).toMatchObject({ kind: null, sure: false })
     const found = readKind(mail, ACME_THREAD)
     expect(found).toMatchObject({ kind: 'replied', sure: true })
     expect(companyOf(mail, found.sender)).toBe('Acmelabs')

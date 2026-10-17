@@ -25,10 +25,10 @@ export function createMailWatch({ deps, dashboard, userId, log = null, now = () 
 
   async function run({ full = false } = {}) {
     if (running) return running
-    const { store, secrets, open } = deps()
+    const { store, secrets, open, ai } = deps()
     if (full) resetScan(store, userId)
     progress = { step: 'starting' }
-    running = scanMail({ store, secrets, open: open ?? undefined, dashboard, userId, now, progress: (step) => { progress = step } })
+    running = scanMail({ store, secrets, open: open ?? undefined, ai, dashboard, userId, now, progress: (step) => { progress = step } })
       .then((outcome) => { last = { ok: true, at: now().toISOString(), ...outcome } })
       .catch((err) => {
         if (err.name !== 'MailError') log?.error?.(err)
