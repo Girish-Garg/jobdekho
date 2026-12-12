@@ -8,7 +8,9 @@ import { inEmptyDir } from '@jobdekho/server/ai/scratch-dir.js'
 import { callProvider } from '@jobdekho/server/ai/call.js'
 import { callWithFallback } from '@jobdekho/server/ai/fallback.js'
 import { ProviderError } from '@jobdekho/server/ai/errors.js'
-import { agyReply, agyReplyAfter, agyRan, AGY_LOG_AGENT, AGY_LOG_FELL_BACK } from './fixtures/agy-stream.js'
+import {
+  agyReply, agyReplyAfter, agyRan, AGY_LOG_AGENT, AGY_LOG_AGENT_15, AGY_LOG_FELL_BACK, AGY_LOG_NO_AGENT_15,
+} from './fixtures/agy-stream.js'
 
 const HERE = () => 'C:\\Users\\me\\AppData\\Local\\agy\\bin\\agy.exe'
 const scratch = (work) => work('/scratch')
@@ -43,6 +45,14 @@ describe('checkAgentRun', () => {
 
   it('keeps an answer when the log shows the agent ran and no tool was called', () => {
     expect(() => checkAgentRun(run(agyReply('ok'), AGY_LOG_AGENT), AGY)).not.toThrow()
+  })
+
+  // agy 1.5 writes a second field after the flag; the flag is what counts.
+  it('reads the line as agy 1.5 writes it, and still refuses agent=false there', () => {
+    expect(() => checkAgentRun(run(agyReply('ok'), AGY_LOG_AGENT_15), AGY)).not.toThrow()
+    expect(thrown(() => checkAgentRun(run(agyReply('ok'), AGY_LOG_NO_AGENT_15), AGY)).kind).toBe('unconfirmed')
+    const near = AGY_LOG_AGENT_15.replace('agent=true,', 'agent=trueish,')
+    expect(thrown(() => checkAgentRun(run(agyReply('ok'), near), AGY)).kind).toBe('unconfirmed')
   })
 
   it('keeps a search under web', () => {

@@ -49,6 +49,12 @@ export const AGY_LOG_AGENT = 'I0930 00:15:57.590490       1 conversation_manager
 export const AGY_LOG_FELL_BACK = 'W0930 00:15:49.742313       1 session.go:94] Agent "jobdekho-none" not found, falling back to default\n'
   + 'I0930 00:15:56.658032       1 conversation_manager.go:512] Starting new conversation (agent=false)\n'
 
+// The same line as agy 1.5.29 writes it, with a second field after the
+// flag. Built from the format string in its program file, "Starting new
+// conversation (agent=%v, agentView=%v)", not from a run.
+export const AGY_LOG_AGENT_15 = 'I1212 09:20:01.120001       1 conversation_manager.go:640] Starting new conversation (agent=true, agentView=false)\n'
+export const AGY_LOG_NO_AGENT_15 = 'I1212 09:20:01.120001       1 conversation_manager.go:640] Starting new conversation (agent=false, agentView=false)\n'
+
 // What a fake run hands back for the log, the way staged-run.js reads it.
 export const agyRan = (log = AGY_LOG_AGENT) => ({ 'jobdekho-agy.log': log })
 

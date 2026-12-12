@@ -43,8 +43,12 @@ export function agentFiles(policy) {
 // found and "Starting new conversation (agent=true)" when it was used. So an
 // answer is kept only when the log says the agent ran, which also fails
 // closed should a later agy stop finding the file or reword the line.
+// 1.5 added a field after it, "(agent=true, agentView=false)", so the flag
+// may end at either the bracket or a comma. Since 1.5 a missing agent also
+// ends a headless run with code 1 before any answer, and the log stays the
+// second check.
 const FELL_BACK = /not found, falling back to default/i
-const RAN_AGENT = /Starting new conversation \(agent=true\)/
+const RAN_AGENT = /Starting new conversation \(agent=true[,)]/
 
 // Whatever the log says, a tool outside the agent's list in the stream means
 // the answer came from somewhere this call did not allow.
